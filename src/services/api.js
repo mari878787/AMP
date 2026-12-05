@@ -6,6 +6,13 @@
 const RECEIVER_EMAIL = 'info@aadhithyamohanproperties.com';
 
 export async function submitLead(leadData) {
+  if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+    window.fbq('track', 'Lead', {
+      content_name: leadData.project || leadData.propertyType || 'General Inquiry',
+      content_category: leadData.category || leadData.department || leadData.formType || 'Inquiry'
+    });
+  }
+
   try {
     const response = await fetch('/api/leads', {
       method: 'POST',
